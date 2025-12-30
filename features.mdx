@@ -1,0 +1,148 @@
+---
+title: Core Features of serj4023
+description: Explore the essential tools and capabilities for organizing and managing your project documentation effectively.
+---
+
+## Overview
+
+serj4023 provides powerful tools to streamline your documentation workflow. You organize content hierarchically, collaborate with teams seamlessly, track changes with version control, and navigate large docs sets effortlessly. These core features ensure your project documentation stays maintainable and accessible.
+
+<Callout kind="info">
+  Start by creating your first document space to experience these features in action.
+</Callout>
+
+## Key Features
+
+Discover the essential capabilities at a glance.
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Build intuitive hierarchies with nested pages and folders.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share docs securely with teams and external reviewers.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track edits, revert changes, and maintain history.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search-navigation">
+    Find content instantly with advanced search and breadcrumbs.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchy
+
+You structure your documentation using nested pages and custom hierarchies. Create folders for categories like `guides/`, `api/`, and `changelog/`. serj4023 renders these as a clean sidebar navigation.
+
+```mermaid
+graph TD
+    A[Root Docs] --> B[Guides]
+    A --> C[API Reference]
+    A --> D[Changelog]
+    B --> B1[Quickstart]
+    B --> B2[Advanced]
+    C --> C1[Endpoints]
+    C --> C2[Authentication]
+```
+
+<Steps>
+  <Step title="Create Folder" icon="folder-plus">
+    In your dashboard, select `New Folder` and name it `guides/`.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Inside the folder, create child pages like `quickstart.mdx`.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Drag pages in the sidebar to adjust hierarchy.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced: Custom YAML Frontmatter" default-open="false">
+  Define page metadata for enhanced organization:
+
+  ```yaml
+  ---
+  title: Quickstart Guide
+  tags: ["beginner", "setup"]
+  sidebar_position: 1
+  ---
+  ```
+
+  Use `sidebar_position` to control order.
+</Expandable>
+
+## Collaboration and Sharing Options
+
+Invite team members or share publicly with granular permissions. You control read/write access per page or space.
+
+<Tabs>
+  <Tab title="Team Invite" icon="users">
+    Generate invite links via dashboard:
+
+    ````bash
+    curl -X POST https://api.example.com/v1/spaces/YOUR_SPACE/invites \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"email": "team@company.com", "role": "editor"}'
+    ````
+
+  </Tab>
+  <Tab title="Public Share" icon="share-2">
+    Toggle public access:
+
+    ````javascript
+    await fetch('https://api.example.com/v1/pages/PAGE_ID/share', {
+      method: 'PATCH',
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+      body: JSON.stringify({ public: true })
+    });
+    ````
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use role-based access: `viewer`, `editor`, `admin` for secure collaboration.
+</Callout>
+
+## Version Control for Docs
+
+serj4023 integrates Git-like version control. You commit changes, view diffs, and revert to previous versions.
+
+<CodeGroup tabs="CLI,API">
+  ````bash
+  # Commit changes
+  serj4023 commit -m "Add quickstart guide"
+  
+  # View history
+  serj4023 log --page quickstart.mdx
+  ````
+
+  ````javascript
+  // Fetch version history
+  const history = await fetch('https://api.example.com/v1/pages/PAGE_ID/history', {
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+  }).then(res => res.json());
+  ````
+</CodeGroup>
+
+## Search and Navigation Tools
+
+Powerful full-text search indexes all content. You navigate via sidebar, breadcrumbs, or global search bar.
+
+| Feature | Description |
+|---------|-------------|
+| Global Search | Query across all docs with fuzzy matching |
+| Breadcrumbs | Visual path: Home > Guides > Quickstart |
+| Tags Filter | Narrow results by `tags={["api", "guide"]}` |
+
+<Columns cols={3}>
+  <Card title="Quick Search" icon="search" href="https://dashboard.example.com/search">
+    Instant results as you type.
+  </Card>
+  <Card title="Advanced Filters" icon="filter" href="#">
+    Filter by tags, date, or author.
+  </Card>
+  <Card title="Keyboard Shortcuts" icon="keyboard">
+    Press `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for search.
+  </Card>
+</Columns>

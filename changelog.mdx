@@ -1,0 +1,139 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to serj4023.
+---
+
+## Recent Releases
+
+Stay informed about new features, bug fixes, and improvements in serj4023. You receive automatic notifications for major releases through your dashboard at `https://dashboard.example.com`.
+
+<Callout kind="info">
+  Check the <a href="#upgrading">Upgrading</a> section below for migration instructions between versions.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration support for shared documentation sessions.
+- Introduced webhook integrations for automated deployment triggers to `https://your-webhook-url.com/webhook`.
+
+## Improvements
+
+- Enhanced search performance by `>30%` for large documentation spaces.
+- Updated UI components with better accessibility support.
+
+## Bug Fixes
+
+- Resolved intermittent sync issues when editing docs concurrently.
+- Fixed export to PDF rendering errors for tables with complex markdown.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Custom brand color configuration (default: `#3B82F6`).
+- API endpoints for programmatic doc management at `https://api.example.com/v1/docs`.
+
+## Improvements
+
+- Optimized mobile responsiveness for documentation previews.
+- Added syntax highlighting for `20+` new languages in code blocks.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core documentation workspace with MDX editing and preview.
+- Version control integration with GitHub.
+- User authentication via `https://auth.example.com`.
+
+## Breaking Changes
+
+- Initial setup requires API key generation from dashboard.
+
+</Update>
+
+## Upgrading serj4023
+
+Follow these steps to upgrade to the latest version. Always back up your documentation space first.
+
+<Steps>
+  <Step title="Check Compatibility" icon="check-circle">
+
+    Review the changelog for breaking changes. Test in a staging environment.
+
+  </Step>
+  <Step title="Update Package" icon="download">
+    
+    Use your package manager to install the latest version.
+
+    <CodeGroup tabs="npm,yarn,pip">
+      ````bash
+      npm install serj4023@latest
+      ````
+      ````bash
+      yarn add serj4023@latest
+      ````
+      ````bash
+      pip install serj4023 --upgrade
+      ````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+
+    Update your config file with new options:
+
+    ````json
+    {
+      "apiKey": "YOUR_API_KEY",
+      "brandColor": "#3B82F6",
+      "features": {
+        "realTime": true,
+        "webhooks": true
+      }
+    }
+    ````
+
+  </Step>
+  <Step title="Restart and Verify" icon="play">
+
+    Restart your application and verify at `https://dashboard.example.com`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  For v1.2.0, enable webhooks via the dashboard settings to receive update alerts.
+</Callout>
+
+## Upcoming Changes
+
+Preview what's coming next in serj4023. These features are in active development.
+
+<Columns cols={2}>
+  <Card title="AI-Powered Editing" icon="zap" href="/concepts/ai-editing">
+    Automated content suggestions and grammar checks.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart" href="/guide/analytics">
+    Track document views and engagement metrics.
+  </Card>
+  <Card title="Multi-Workspace Support" icon="users" href="/configuration/workspaces">
+    Manage multiple projects in one account.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap" default-open="false">
+
+| Feature | Target Release | Status |
+|---------|----------------|--------|
+| AI Editing | v1.3.0 | In Progress |
+| Analytics Dashboard | v1.3.0 | Planned |
+| Workspace Teams | v1.4.0 | Research |
+
+</Expandable>

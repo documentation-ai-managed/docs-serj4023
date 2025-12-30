@@ -1,0 +1,119 @@
+---
+title: Welcome to serj4023
+description: Discover serj4023, your default documentation space for organizing and managing project documentation with ease.
+---
+
+## Overview
+
+serj4023 provides a centralized space where you organize, manage, and publish all your project documentation. Build knowledge bases, API references, and user guides with powerful MDX support. Customize layouts, collaborate with teams, and ensure your docs stay up-to-date with version control integration.
+
+<Callout kind="tip">
+  Start by creating your first document. You access everything from the dashboard at `https://dashboard.example.com`.
+</Callout>
+
+## Key Features
+
+serj4023 simplifies documentation workflows with these core capabilities:
+
+<Columns cols={3}>
+  <Card title="MDX-Powered Editing" icon="code">
+    Write rich docs using MDX. Combine markdown with interactive components like `<Callout>` and `<Steps>`.
+  </Card>
+  <Card title="Version Control" icon="git-branch">
+    Track changes with Git integration. Roll back edits and collaborate seamlessly.
+  </Card>
+  <Card title="Advanced Search" icon="search">
+    Full-text search across all docs. Filter by tags, sections, or update dates.
+  </Card>
+</Columns>
+
+<Expandable title="Explore Components" default-open="false">
+  Customize your docs with reusable components. Here's a simple example:
+
+  <CodeGroup tabs="Callout,Steps">
+  ````jsx
+  <Callout kind="info">
+    This is an info callout.
+  </Callout>
+  ````
+
+  ````jsx
+  <Steps>
+    <Step title="Step 1">First action.</Step>
+  </Steps>
+  ````
+  </CodeGroup>
+</Expandable>
+
+## Quick Start
+
+Follow these steps to set up your first documentation site:
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+
+    Visit `https://dashboard.example.com` and create an account. Verify your email to unlock full features.
+
+  </Step>
+  <Step title="Create Workspace" icon="folder-plus">
+
+    Name your workspace `my-project-docs`. Select the `{ #3B82F6 }` brand color for consistent theming.
+
+  </Step>
+  <Step title="Add First Document" icon="file-plus">
+
+    Click "New Doc" and paste this starter MDX:
+
+  ````mdx
+  ---
+  title: My First Doc
+  ---
+
+  ## Hello World
+
+  Welcome to serj4023!
+  ````
+
+  </Step>
+  <Step title="Publish" icon="globe">
+
+    Preview changes, then hit Publish. Share the live URL: `https://docs.example.com/my-project-docs`.
+
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+Jump to essential sections:
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Complete setup in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs with API keys.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize themes and layouts.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Track the latest updates.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Maintain consistency across your docs using serj4023's theming.
+
+<Callout kind="info">
+  **Primary Brand Color:** `{ #3B82F6 }`<br/>
+  Use for buttons, links, and accents. Pair with neutral grays for readability.
+</Callout>
+
+| Element       | Color Value     | Usage Example          |
+|---------------|-----------------|------------------------|
+| Primary      | `{ #3B82F6 }`  | Buttons, headers      |
+| Secondary    | `{ #1E40AF }`  | Links, hover states   |
+| Background   | `{ #FFFFFF }`  | Page backgrounds      |
+
+You now have everything to build scalable documentation. Dive into the quickstart for hands-on experience.
